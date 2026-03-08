@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jaya ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+background:radial-gradient(circle at bottom,#0d1b2a,#000814 80%);
+color:white;
+overflow:auto;
+}
+
+/* welcome screen */
+
+#welcome{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+}
+
+button{
+padding:12px 22px;
+border:none;
+border-radius:20px;
+background:#ff4d88;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* star sky */
+
+#sky{
+display:none;
+height:100vh;
+position:relative;
+}
+
+.star{
+position:absolute;
+font-size:30px;
+cursor:pointer;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.4}
+50%{opacity:1}
+100%{opacity:0.4}
+}
+
+/* message box */
+
+.message{
+position:absolute;
+bottom:120px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(255,255,255,0.12);
+padding:20px;
+border-radius:20px;
+display:none;
+max-width:80%;
+text-align:center;
+backdrop-filter:blur(8px);
+}
+
+.message img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:10px;
+}
+
+.closeBtn{
+background:none;
+border:none;
+color:white;
+font-size:20px;
+float:right;
+cursor:pointer;
+}
+
+/* love letter */
+
+#letter{
+display:none;
+min-height:100vh;
+background:linear-gradient(#ff9a9e,#fad0c4);
+color:#333;
+text-align:center;
+padding:40px;
+animation:letterOpen 1.2s ease;
+}
+
+@keyframes letterOpen{
+
+0%{
+transform:scale(0.5);
+opacity:0;
+}
+
+100%{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+#letter img{
+width:200px;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+#letter p{
+background:white;
+padding:25px;
+border-radius:15px;
+max-width:500px;
+margin:auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Welcome Screen -->
+
+<div id="welcome">
+
+<h1>✨ Hi Jaya ✨</h1>
+
+<p>
+Tonight I made a little universe for you.  
+Tap the stars and discover what I feel about you.
+</p>
+
+<button onclick="start()">Enter My Universe 🌙</button>
+
+</div>
+
+<!-- Star Sky -->
+
+<div id="sky">
+
+<div class="star" style="top:20%;left:30%" onclick="openStar(0)">⭐</div>
+<div class="star" style="top:40%;left:70%" onclick="openStar(1)">⭐</div>
+<div class="star" style="top:60%;left:20%" onclick="openStar(2)">⭐</div>
+<div class="star" style="top:70%;left:60%" onclick="openStar(3)">⭐</div>
+<div class="star" style="top:30%;left:80%" onclick="openStar(4)">⭐</div>
+<div class="star" style="top:50%;left:40%" onclick="openStar(5)">⭐</div>
+<div class="star" style="top:25%;left:55%" onclick="openStar(6)">⭐</div>
+<div class="star" style="top:65%;left:75%" onclick="openStar(7)">⭐</div>
+
+<div id="msg" class="message"></div>
+
+<button id="letterBtn"
+onclick="openLetter()"
+style="display:none;position:absolute;bottom:40px;left:50%;transform:translateX(-50%)">
+💌 Open My Love Letter
+</button>
+
+</div>
+
+<!-- Love Letter Screen -->
+
+<div id="letter">
+
+<img src="photo.jpg">
+
+<h2>Dear Jaya ❤️</h2>
+
+<p>
+
+Tonight I made this little sky for you.  
+Every star you tapped holds a small thought about you.
+
+<br><br>
+
+I know sometimes I don’t give you as much time as I should.  
+Life gets busy, and I’m not always the best at showing how much I care.
+
+<br><br>
+
+But that doesn’t change one thing —  
+you are still very important to me.
+
+<br><br>
+
+Your smile, your kindness, and the way you bring warmth into moments  
+make my days better in ways I don’t always say out loud.
+
+<br><br>
+
+I may not always be perfect,  
+but I truly appreciate you being in my life.
+
+<br><br>
+
+On your birthday, I just want you to remember something simple:
+
+<br><br>
+
+You are special.  
+You are beautiful.  
+And you deserve to be happy.
+
+<br><br>
+
+Happy Birthday Jaya 🎂
+
+<br><br>
+
+– Aayush ❤️
+
+</p>
+
+</div>
+
+<script>
+
+let opened=0
+
+let notes=[
+
+{ text:"Your smile is brighter than the stars in this sky.", img:"photo1.jpg" },
+
+{ text:"You look so beautiful here… honestly the stars have competition tonight.", img:"photo2.jpg" },
+
+{ text:"Your eyes shine brighter than anything in the universe.", img:"photo3.jpg" },
+
+{ text:"I could look at your smile forever and still not get tired.", img:"photo4.jpg" },
+
+{ text:"This photo reminds me how lucky I am to see your beautiful face.", img:"photo5.jpg" },
+
+{ text:"Even the night sky can't match how stunning you look.", img:"photo6.jpg" },
+
+{ text:"Your beauty isn't just how you look… it's the warmth you bring.", img:"photo7.jpg" },
+
+{ text:"Out of all the stars in the universe, you are the most beautiful one.", img:"photo8.jpg" }
+
+]
+
+function start(){
+
+document.getElementById("welcome").style.display="none"
+document.getElementById("sky").style.display="block"
+
+}
+
+function openStar(i){
+
+let box=document.getElementById("msg")
+
+box.innerHTML =
+"<button class='closeBtn' onclick='closeNote()'>❌</button>" +
+"<img src='"+notes[i].img+"'>" +
+"<p>"+notes[i].text+"</p>"
+
+box.style.display="block"
+
+opened++
+
+if(opened>=8){
+
+document.getElementById("letterBtn").style.display="block"
+
+}
+
+}
+
+function closeNote(){
+
+document.getElementById("msg").style.display="none"
+
+}
+
+function openLetter(){
+
+document.getElementById("sky").style.display="none"
+document.getElementById("letter").style.display="block"
+
+}
+
+</script>
+
+</body>
+</html>
